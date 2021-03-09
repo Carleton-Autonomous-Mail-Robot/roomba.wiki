@@ -22,10 +22,10 @@ actions (String)
 
 #driverBluetooth.py
 ## Description
-Reads Bluetooth data from the pi, and compares it against known values of the beacons
+Reads Bluetooth data from the pi, publishes it to beacons
 
 ## Publishes
-perceptions (String)
+beacons (String)
 
 
 #driverInfared.py
@@ -43,7 +43,48 @@ perceptions (String)
 
 #navigator.py
 ## Description
+Calls routeSearcher and publishes the data
 
 ## Publishes
 perceptions (String)
+
+#perceptionTranslatorBattery.py
+## Description
+Reads data from the create_autonomy package from the topic battery/charge_ratio, and modifies it to be understood by perceptions
+
+## Subscribes
+battery/charge_ratio (Float32)
+
+## Publishes
+perceptions (String)
+
+#perceptionTranslatorBluetooth.py
+## Description
+Reads data from the beacons topic and interrupts it against known node data, and modifies it to be understood by perceptions.
+This allows you to determine where in the tunnels you are
+
+## Subscribes
+beacons (String)
+
+## Publishes
+perceptions (String)
+
+#reasonerState.py
+## Description
+State machine for robot, translate perceptions and inbox data into actions
+
+## Subscribes
+perceptions (String)
+inbox (String)
+
+## Publishes
+actions (String)
+
+#userInterface.py
+## Description
+CLI interface for robot
+
+## Publishes
+inbox (String)
+
 
